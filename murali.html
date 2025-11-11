@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> MAWA BURGER</title>
+    
+    <style>
+        /* --- 1. Global Styles & Variables --- */
+        :root {
+            --primary-color: #FF8C00; /* Orange */
+            --secondary-color: #2F1B0E; /* Dark Brown */
+            --bg-color: #FFF8E1; /* Cream */
+            --text-color: #333;
+            --card-bg: #FFFFFF;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+        
+        h2 { font-size: 2.5rem; text-align: center; }
+        h3 { font-size: 1.8rem; }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #E07B00;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary-color);
+        }
+        .btn-secondary:hover {
+            background-color: #4a2c18;
+        }
+
+        /* --- 2. Navigation Header --- */
+        header {
+            background-color: var(--card-bg);
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            display: block;
+            padding: 0.5rem 1rem;
+            margin: 0 0.25rem;
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            cursor: pointer; /* Important for JS links */
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active-link {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+        
+        /* Mobile Menu Toggle (optional but good practice) */
+        /* You would need more JS to make this work */
+        .menu-toggle { display: none; }
+
+        /* --- 3. Page Section Styling --- */
+        /* This is the magic for single-page app simulation */
+        .page-section {
+            display: none; /* Hide all pages by default */
+            padding: 4rem 0;
+            
+            /* Smooth fade-in animation */
+            animation: fadeIn 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+        }
+        
+        .page-section.active {
+            display: block; /* Show only the active page */
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* --- 4. Page-Specific Styles --- */
+        
+        /* --- Home/Dashboard Page --- */
+        #page-home { text-align: center; }
+        #page-home .hero {
+            padding: 4rem 0;
+        }
+        #page-home h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+        }
+        #page-home .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* --- Main Menu Page --- */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .burger-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .burger-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .burger-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-content h3 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .card-content p {
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        /* --- About Us Page --- */
+        #page-about .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-top: 2rem;
+        }
+        
+        #page-about img {
+            box-shadow: var(--shadow);
+        }
+
+        /* --- Forms (Contact, Book, Login) --- */
+        .form-container {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 2.5rem;
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* --- Placeholder Pages --- */
+        .placeholder-text {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #777;
+        }
+        
+        .placeholder-text code {
+            background: #eee;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        /* --- 5. Responsive Design --- */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                width: 100%;
+                margin-top: 1rem;
+            }
+            
+            nav ul li a {
+                width: 100%;
+                text-align: center;
+            }
+            
+            #page-about .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            h2 { font-size: 2rem; }
+            #page-home h1 { font-size: 2.8rem; }
+        }
+        
+        /* --- 6. Footer --- */
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            background-color: var(--secondary-color);
+            color: #fff;
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#" class="logo" onclick="showPage('home')">MAWA BURGER</a>
+            
+            <ul>
+                <li><a href="#" id="link-home" onclick="showPage('home')">Home/Dashboard</a></li>
+                <li><a href="#" id="link-menu" onclick="showPage('menu')">Main Menu</a></li>
+                <li><a href="#" id="link-about" onclick="showPage('about')">About Us</a></li>
+                <li><a href="#" id="link-book" onclick="showPage('book')">Book a Table</a></li>
+                <li><a href="#" id="link-contact" onclick="showPage('contact')">Contact</a></li>
+                <li><a href="#" id="link-login" onclick="showPage('login')" class="btn">Login</a></li>
+                <li><a href="#" id="link-cart" onclick="showPage('cart')" class="btn btn-secondary">Cart (0)</a></li>
+                </ul>
+        </nav>
+    </header>
+
+    <main>
+    
+        <section id="page-home" class="page-section active">
+            <div class="container hero">
+                <h1>The Best Burgers in Town.</h1>
+                <p>Made fresh to order with 100% locally-sourced ingredients.</p>
+                
+                <img src="https://www.chargerburger.com/wp-content/uploads/2019/09/charger-burger-menu.jpg" alt="Hero Burger" style="margin-bottom: 2rem;">
+                
+                <a href="#" onclick="showPage('menu')" class="btn btn-lg">See The Menu</a>
+            </div>
+        </section>
+
+        <section id="page-menu" class="page-section">
+            <div class="container">
+                <h2>Our Main Menu</h2>
+                
+                <div class="menu-grid">
+                
+                    <div class="burger-card">
+                        <img src="https://mkeed.com/wp-content/uploads/2025/04/classic-cheeseburger-featured.png" alt="Classic Cheeseburger">
+                        <div class="card-content">
+                            <h3>Classic Cheeseburger</h3>
+                            <p>Juicy beef patty, melted cheddar, pickles, onions, ketchup, and mustard on a toasted bun.</p>
+                            <div class="card-footer">
+                                <span class="price">₹199</span>
+                                <a href="#" onclick="alert('Classic Cheeseburger successfully added to cart!'); showPage('cart')" class="btn btn-secondary">Add to Cart</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="burger-card">
+                        <img src="https://img.sndimg.com/food/image/upload/f_auto,c_thumb,q_73,w_744,ar_5:4/v1/img/recipes/47/55/15/wL8sVmhRQHSS4LCTTIQJ_0S9A7395.jpg" alt="Spicy Burger">
+                        <div class="card-content">
+                            <h3>Spicy Maharaja</h3>
+                            <p>Double-decker chicken patties, spicy habanero sauce, lettuce, and jalapeños.</p>
+                            <div class="card-footer">
+                                <span class="price">₹249</span>
+                                <a href="#" onclick="alert('Spicy Maharaja successfully added to cart!'); showPage('cart')" class="btn btn-secondary">Add to Cart</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="burger-card">
+                        <img src="https://www.vegrecipesofindia.com/wp-content/uploads/2020/12/burger-recipe-4.jpg" alt="Veggie Burger">
+                        <div class="card-content">
+                            <h3>Veggie Delight</h3>
+                            <p>Our signature veggie patty, fresh avocado, tomato, lettuce, and a special house sauce.</p>
+                            <div class="card-footer">
+                                <span class="price">₹179</span>
+                                <a href="#" onclick="alert('Veggie Delight successfully added to cart!'); showPage('cart')" class="btn btn-secondary">Add to Cart</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="burger-card">
+                        <img src="https://www.sargento.com/assets/Uploads/Recipe/Image/cheddarbaconcheeseburger__FocusFillWyIwLjAwIiwiMC4wMCIsODAwLDQ3OF0_CompressedW10.jpg" alt="Bacon Burger">
+                        <div class="card-content">
+                            <h3>The Bacon King</h3>
+                            <p>Smoky bacon, crispy onion rings, BBQ sauce, and two beef patties. A true feast.</p>
+                            <div class="card-footer">
+                                <span class="price">₹299</span>
+                                <a href="#" onclick="alert('The Bacon King successfully added to cart! '); showPage('cart')" class="btn btn-secondary">Add to Cart</a>
+                            </div>
+                        </div>
+                    </div>
+                
+                </div> </div>
+        </section>
+
+        <section id="page-about" class="page-section">
+            <div class="container">
+                <h2>About MAWA BURGER</h2>
+                <div class="about-content">
+                    <div>
+                        <h3>Our Story</h3>
+                        <p>MAWA BURGER started in 2024 with a simple mission: to serve the most delicious, high-quality burgers in India. We believe in fresh ingredients, bold flavors, and friendly service.</p>
+                        <p>From our hand-smashed patties to our locally-baked buns, every detail is crafted with care. We're not just a restaurant; we're a part of the community. Come on in and taste the difference!</p>
+                        <P>CONTACT : mawaburger@gamil.com</P>
+                        <p>number : 9177832693</p>
+                        <a href="#" onclick="showPage('contact')" class="btn" style="margin-top: 1rem;">Get in Touch</a>
+                    </div>
+                    <div>
+                        <img src="https://i2-prod.essexlive.news/news/essex-news/article3602933.ece/ALTERNATES/s1227b/0_Burger-King-Inside-2JPG.jpg" alt="Inside of the restaurant">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-book" class="page-section">
+            <div class="container">
+                <h2>Book a Table</h2>
+                <div class="form-container">
+                    <p style="text-align: center; margin-bottom: 1.5rem;">
+                        <strong>Note:</strong> This is a demo form. Submissions will not be saved.
+                    </p>
+                    <form onsubmit="event.preventDefault(); alert('Booking form submitted (demo)!');">
+                        <div class="form-group">
+                            <label for="book-name">Full Name</label>
+                            <input type="text" id="book-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="book-phone">Phone Number</label>
+                            <input type="tel" id="book-phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="book-date">Date</label>
+                            <input type="date" id="book-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="book-time">Time</label>
+                            <input type="time" id="book-time" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="book-guests">Number of Guests</label>
+                            <select id="book-guests">
+                                <option value="1">1 Person</option>
+                                <option value="2">2 People</option>
+                                <option value="3">3 People</option>
+                                <option value="4">4 People</option>
+                                <option value="5">5+ People</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn">Request Booking</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-contact" class="page-section">
+            <div class="container">
+                <h2>Contact Us</h2>
+                <div class="form-container">
+                    <p style="text-align: center; margin-bottom: 1.5rem;">
+                        Have questions or feedback? Send us a message!
+                    </p>
+                    <form onsubmit="event.preventDefault(); alert('Contact form submitted (demo)!');">
+                        <div class="form-group">
+                            <label for="contact-name">Name</label>
+                            <input type="text" id="contact-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-email">Email</label>
+                            <input type="email" id="contact-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-message">Message</label>
+                            <textarea id="contact-message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+        
+        <section id="page-login" class="page-section">
+            <div class="container">
+                <h2>Customer Login</h2>
+                <div class="form-container">
+                    <p class="placeholder-text">
+                        This is a visual placeholder. A real login requires a secure backend and database.
+                    </p>
+                    <form onsubmit="event.preventDefault(); alert('Login attempt!');">
+                        <div class="form-group">
+                            <label for="login-email">Email</label>
+                            <input type="email" id="login-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" required>
+                        </div>
+                        <button type="submit" class="btn">Login</button>
+                        <p style="margin-top: 1rem;">
+                            Admin? <a href="#" onclick="showPage('admin')">Go to Admin Panel</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-cart" class="page-section">
+            <div class="container">
+                <h2>Your Cart</h2>
+                <div class="form-container">
+                    <p class="placeholder-text">
+                        This is your shopping cart.
+                        <br><br>
+                        A real cart would list your added items here. A functional cart requires a backend or more complex JavaScript to manage items.
+                    </p>
+                    <div style="text-align:center; margin-top: 2rem;">
+                        <a href="#" onclick="showPage('menu')" class="btn">Back to Menu</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-admin" class="page-section">
+            <div class="container">
+                <h2>Admin Dashboard</h2>
+                <div class="form-container">
+                    <p class="placeholder-text">
+                        This is a placeholder for the **Admin Panel**.
+                        <br><br>
+                        A real admin panel would be password-protected and allow you to:
+                        <ul>
+                            <li>- Add/Edit/Delete Menu Items</li>
+                            <li>- View New Orders</li>
+                            <li>- Manage Table Bookings</li>
+                        </ul>
+                        This functionality requires a secure backend database.
+                    </p>
+                    <div style="text-align:center; margin-top: 2rem;">
+                        <a href="#" onclick="showPage('home')" class="btn btn-secondary">Back to Site</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 MAWA BURGER. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+
+    <script>
+        // Get all page sections and nav links
+        const pages = document.querySelectorAll('.page-section');
+        const navLinks = document.querySelectorAll('nav ul li a');
+
+        /**
+         * Shows a page by its ID and hides all others.
+         * Also updates the active link in the navigation.
+         * @param {string} pageId - The ID of the page to show (e.g., 'home', 'menu')
+         */
+        function showPage(pageId) {
+            // 1. Hide all pages
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // 2. Show the target page
+            const targetPage = document.getElementById('page-' + pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+
+            // 3. Update the active link in the nav
+            navLinks.forEach(link => {
+                link.classList.remove('active-link');
+                // Check if the link's ID matches the pageId
+                if (link.id === 'link-' + pageId) {
+                    link.classList.add('active-link');
+                }
+            });
+            
+            // 4. Scroll to the top of the page on switch
+            window.scrollTo(0, 0);
+        }
+
+        // Show the home page by default when the page first loads
+        document.addEventListener('DOMContentLoaded', () => {
+            showPage('home');
+        });
+    </script>
+
+</body>
+</html>
